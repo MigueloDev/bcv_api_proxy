@@ -78,7 +78,7 @@ export default {
       const response = await fetch(origin, {
         headers: { "user-agent": "bcv-proxy/1.0" },
         redirect: "manual",
-        signal: AbortSignal.timeout(15_000),
+        signal: AbortSignal.timeout(25_000),
       });
       if (!response.ok) throw new Error(`BCV returned HTTP ${response.status}`);
       rates = await readBcvRates(response);
